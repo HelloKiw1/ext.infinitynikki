@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resgate de desejos · Infinity Nikki</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="brand"><img src="assets/icon-48.png" width="32" height="32" alt=""><span>INFINITY NIKKI</span><span class="star" aria-hidden="true">✧</span></div>
+    <h1>Resgate de desejos</h1>
+    <p>Pequenos códigos, novas maravilhas.</p>
+    <button id="open-site" class="site-link" title="Abrir o site oficial para entrar na conta">Site oficial ↗</button>
+  </header>
+
+  <main class="parchment">
+    <div id="app-tabs" class="app-tabs" role="tablist" aria-label="Seções da extensão">
+      <button id="tab-redeem" class="app-tab active" type="button" role="tab" aria-controls="panel-redeem" aria-selected="true">Códigos</button>
+      <button id="tab-queue" class="app-tab" type="button" role="tab" aria-controls="panel-queue" aria-selected="false" tabindex="-1" hidden>Fila<span id="queue-indicator" class="queue-indicator" aria-hidden="true"></span></button>
+      <button id="tab-account" class="app-tab" type="button" role="tab" aria-controls="panel-account" aria-selected="false" tabindex="-1">Conta</button>
+    </div>
+    <section id="panel-account" role="tabpanel" aria-labelledby="tab-account" hidden>
+    <div class="section-heading"><h2>Conta de resgate</h2></div>
+    <div id="profile" class="profile">
+      <label>Servidor<select id="server"><option value="America">América</option><option value="Europe">Europa</option><option value="Asia">Ásia</option><option value="HK, TW, MO">HK, TW, MO</option></select></label>
+      <label>Personagem<input id="character" value="Loivissa" maxlength="64" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <p class="hint">Salvo automaticamente. A conta é conferida antes de cada envio.</p>
+    <div class="account-reset"><h3>Começar de novo</h3><p class="hint">Limpa a imagem, os códigos, os resultados e restaura as configurações.</p><button id="reset-all" class="small-button" type="button">Reiniciar tudo</button></div>
+    </section>
+
+    <section id="panel-redeem" role="tabpanel" aria-labelledby="tab-redeem">
+    <div class="section-heading"><span aria-hidden="true">✦</span><h2>Suas recompensas começam aqui</h2><span aria-hidden="true">✦</span></div>
+    <div id="source-tabs" class="tabs" role="tablist" aria-label="Forma de inserir códigos">
+      <button id="tab-text" class="tab active" type="button" role="tab" aria-controls="panel-text" aria-selected="true"><span aria-hidden="true">Aa</span> Escrita</button>
+      <button id="tab-image" class="tab" type="button" role="tab" aria-controls="panel-image" aria-selected="false"><span aria-hidden="true">▧</span> Imagem</button>
+    </div>
+    <section id="panel-text" role="tabpanel" aria-labelledby="tab-text"><p class="hint">Cole os códigos abaixo, um por linha.</p></section>
+    <section id="panel-image" role="tabpanel" aria-labelledby="tab-image" hidden>
+      <div id="image-input">
+        <label id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Escolher imagem com códigos">
+          <input id="image-file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
+          <span class="image-symbol" aria-hidden="true">▧</span><strong id="file-name">Escolher uma imagem</strong><span>Arraste aqui ou cole com Ctrl + V</span>
+        </label>
+        <div id="image-settings" hidden>
+          <div class="image-tools"><label>Leitura da imagem<select id="columns"><option value="0">Automática</option><option value="1">Um bloco</option><option value="2">Duas colunas</option><option value="3">Três colunas</option><option value="4">Quatro colunas</option></select></label><button id="read-image" class="small-button" disabled>Ler imagem</button></div>
+          <p class="hint">Leitura no seu computador. Ajuste as colunas apenas se precisar.</p>
+        </div>
+      </div>
+      <div id="image-summary" class="image-summary" role="group" tabindex="-1" aria-label="Imagem para leitura" hidden><span><span aria-hidden="true">▧</span> Imagem</span><button id="change-image" class="small-button" type="button" aria-controls="image-input source-tabs" aria-expanded="false">Trocar imagem</button></div>
+      <div id="ocr-status" class="ocr-status" role="status" hidden><img src="assets/loading.gif" width="76" height="55" alt=""><div><strong id="ocr-message">Lendo sua imagem…</strong><progress id="ocr-progress" max="100" value="0" aria-label="Progresso da leitura"></progress></div></div>
+      <div id="ocr-actions" class="ocr-actions" hidden><button id="reset-ocr" class="small-button" type="button">Reiniciar leitura</button></div>
+      <details id="image-preview" class="image-preview" hidden><summary>Conferir imagem original</summary><img id="preview" alt="Imagem selecionada para comparar os códigos"></details>
+      <details id="ocr-text" class="ocr-text" hidden><summary>Ver texto reconhecido</summary><label for="recognized-text">Texto extraído da imagem</label><textarea id="recognized-text" rows="6" readonly spellcheck="false" aria-label="Texto reconhecido da imagem"></textarea><p class="hint">Você pode copiar qualquer trecho para a lista de códigos abaixo.</p></details>
+    </section>
+
+    <div id="code-editor">
+    <div class="list-heading"><label for="codes">Códigos de resgate</label><span id="code-count" class="count">0 códigos</span></div>
+    <textarea id="codes" rows="4" spellcheck="false" autocomplete="off" placeholder="Seu código ou sua lista de desejos…" aria-describedby="review-hint"></textarea>
+    <p id="review-hint" class="hint review-hint">Confira os códigos antes de enviar. Maiúsculas e minúsculas importam.</p>
+    <details id="ocr-review" class="ocr-review" hidden><summary id="ocr-review-title">Conferir trechos com dúvida</summary><p class="hint">Compare cada recorte com a leitura e edite os códigos na lista acima. As alternativas também podem conter erros.</p><ol id="ocr-review-list"></ol></details>
+    <div class="options-row"><button id="clear" class="small-button" type="button">Limpar códigos</button></div>
+    </div>
+
+    <div id="redemption-actions">
+    <button id="start" class="redeem-button" disabled>Resgatar códigos <span aria-hidden="true">✧</span></button>
+    <p class="session-note">Usa sua sessão no site oficial.</p>
+    </div>
+    </section>
+    <section id="panel-queue" role="tabpanel" aria-labelledby="tab-queue" hidden>
+    <section id="queue" class="queue" aria-label="Fila de resgates" hidden>
+      <p id="queue-account" class="queue-account"></p>
+      <div class="queue-header"><h2 id="queue-title">Sua fila de desejos</h2><span id="queue-percent" class="queue-percent">0%</span></div>
+      <div class="queue-state"><img id="queue-loader" src="assets/loading.gif" width="65" height="47" alt="" hidden><p id="queue-message" role="status"></p></div>
+      <progress id="queue-progress" max="100" value="0" aria-label="Progresso do resgate"></progress>
+      <div class="queue-progress-meta"><span id="queue-count" class="count"></span><span id="queue-pending" class="count"></span></div>
+      <div id="summary" class="summary"></div>
+      <div class="queue-actions"><button id="pause" class="small-button" hidden>Pausar após este código</button><button id="resume" class="small-button" hidden>Continuar fila</button><button id="retry" class="small-button" hidden>Repetir não confirmados</button><button id="export" class="small-button" hidden>Salvar relatório</button><button id="new-list" class="small-button" hidden>Nova lista</button></div>
+      <div class="results-heading"><h3>Resultados por código</h3><span class="hint">Resposta do site</span></div>
+      <ol id="results" class="results" tabindex="0" aria-label="Resultados por código"></ol>
+    </section>
+    </section>
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <p id="reset-message" class="hint reset-message" role="status" hidden></p>
+    <footer id="footer">As recompensas esperam por você no correio do jogo.<span>Ferramenta independente · Site oficial da Infold</span></footer>
+  </main>
+  <script src="core.js"></script><script type="module" src="popup.js"></script>
+</body>
+</html>

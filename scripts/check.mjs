@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+const root = path.resolve(import.meta.dirname,'..','extension');
+const manifest = JSON.parse(await fs.readFile(path.join(root,'manifest.json'),'utf8'));
+if (manifest.manifest_version !== 3 || JSON.stringify(manifest.permissions) !== JSON.stringify(['storage','offscreen'])) throw new Error('Manifesto ou permissões inesperadas.');
+if (manifest.host_permissions.length !== 1 || manifest.host_permissions[0] !== 'https://infinitynikki.infoldgames.com/*') throw new Error('Permissões de host amplas demais.');
+for (const file of ['popup.js','content.js','core.js','background.js','tab-connection.js','redeem-migration.js','reset-controller.js','offscreen.js','ocr-image.js','ocr-result.js','ocr-verify.js','ocr-controller.js']) execFileSync(process.execPath,['--check',path.join(root,file)]);
+for (const icon of Object.values(manifest.icons)) await fs.access(path.join(root,icon));
+for (const file of ['worker.min.js','tesseract.min.js','tesseract-core.wasm.js','tesseract-core.wasm','tesseract-core-simd.wasm.js','tesseract-core-simd.wasm','tesseract-core-lstm.wasm.js','tesseract-core-lstm.wasm','tesseract-core-simd-lstm.wasm.js','tesseract-core-simd-lstm.wasm']) await fs.access(path.join(root,'vendor/tesseract',file));
+await fs.access(path.join(root,'vendor/lang/eng.traineddata.gz'));
+console.log('Manifest V3, permissões, sintaxe e OCR local: OK.');
